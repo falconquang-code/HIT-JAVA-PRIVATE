@@ -16,7 +16,10 @@ public class Book extends Product{
     public void setAuthor(String author) {
         this.author = author;
     }
-
+    @Override
+    public String getDescription() {
+        return getName() + " - tac gia: " + author;
+    }
     @Override
     public boolean isExpensive() {
         return getPrice() >20000;

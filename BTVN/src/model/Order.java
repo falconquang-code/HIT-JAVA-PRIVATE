@@ -7,22 +7,18 @@ public class Order {
     private Customer customer;
     private List<CartItem> items;
     private String status;
-
-    public Order(String id, Customer customer, List<CartItem> items, String status) {
+    public Order(String id, Customer customer) {
         this.id = id;
         this.customer = customer;
         this.items = new ArrayList<>();
         this.status = "PENDING";
     }
-
     public String getId() {
         return id;
     }
-
     public Customer getCustomer() {
         return customer;
     }
-
     public String getStatus() {
         return status;
     }
@@ -30,14 +26,12 @@ public class Order {
     public List<CartItem> getItems() {
         return items;
     }
-
     public void addItem(CartItem item) {
         if (item == null) {
             throw new IllegalArgumentException("KHONG HOP LE");
         }
         items.add(item);
     }
-
     public double getTotal() {
         double total = 0;
         for (int i = 0; i < items.size(); i++) {
@@ -45,11 +39,9 @@ public class Order {
         }
         return total;
     }
-
     public void confirm() {
         status = "CONFIRMED";
     }
-
     public void cancel() {
         status = "CANCELLED";
     }

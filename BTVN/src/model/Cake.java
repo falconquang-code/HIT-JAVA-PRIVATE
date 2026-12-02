@@ -18,11 +18,11 @@ public class Cake extends Product {
 
     @Override
     public boolean isExpensive() {
-        return getPrice()>100000;
+        return getPrice() > 100000;
     }
 
     @Override
-    public String toString() {
-        return super.toString() + " | Thương hiệu: " + brand;
+    public String getDescription() {
+        return getName() + " - thuong hieu: " + brand;
     }
 }

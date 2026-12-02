@@ -1,6 +1,6 @@
 package model;
-
-public class Product {
+import java.util.Objects;
+public abstract class Product {
     private String id;
     private String name;
     private double price;
@@ -29,14 +29,33 @@ public class Product {
     public void setPrice(double price) {
         this.price = price;
     }
-    public void setStock(int stock) {
-        this.stock = stock;
+    public void decreaseStock(int quantity) {
+        if (quantity <= 0 || quantity > stock) {
+            throw new IllegalArgumentException("So luong khong hop le");
+        }
+        stock -= quantity;
     }
-    public boolean isExpensive() {
-        return price>10000;
+    public String getDescription() {
+        return name;
     }
+    public abstract boolean isExpensive();
     @Override
     public String toString() {
-        return id + " | " + name + " | " + price + " | kho: " + stock;
+        return "ID: " + id + " Ten: " + name + " Gia: " + price + " Ton kho: " + stock;
+    }
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || getClass() != obj.getClass()) {
+            return false;
+        }
+        Product product = (Product) obj;
+        return Objects.equals(id, product.id);
+    }
+    @Override
+    public int hashCode() {
+        return Objects.hash(id);
     }
 }
